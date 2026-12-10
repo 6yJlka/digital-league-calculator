@@ -1,7 +1,18 @@
 public final class Calculator {
 
     public static int evaluate(String expression) {
-        return new Parser(expression).parseExpression();
+        if(expression == null){
+            throw new IllegalArgumentException("Expression is null");
+        }
+
+        Parser parser = new Parser(expression);
+        int result = parser.parseExpression();
+
+        if(parser.position < expression.length()){
+            throw new IllegalArgumentException("Unexpected character: " + expression.charAt(parser.position));
+        }
+
+        return result;
     }
 
     private static class Parser {
@@ -14,6 +25,8 @@ public final class Calculator {
 
         private int parseNumber(){
             skipWhiteSpace();
+
+            int start = position;
             int number = 0;
 
             while(position < expression.length()){
@@ -26,6 +39,11 @@ public final class Calculator {
                 number = number * 10 + (ch - '0');
                 position++;
             }
+
+            if (position == start) {
+                throw new IllegalArgumentException("Expected a number");
+            }
+
             return number;
         }
 

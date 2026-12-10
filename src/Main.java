@@ -1,15 +1,27 @@
 public class Main {
 
     public static void main(String[] args) {
-        try {
-            System.out.println(Calculator.evaluate(" 2 + 2 "));
-            System.out.println(Calculator.evaluate(" 2 + 3 * 4 "));
-            System.out.println(Calculator.evaluate(" ( 2 + 3 ) * 4 "));
-            System.out.println(Calculator.evaluate(" 123 + 45 "));
-            System.out.println(Calculator.evaluate(" 10 / ( 2 + 3 ) "));
-            System.out.println(Calculator.evaluate("(2+3"));
-        } catch (IllegalArgumentException e){
-            System.out.println("PASS: " + e.getMessage());
+        String[] expressions = {
+                "2+",
+                "2+a",
+                "2a",
+                "()",
+                "2)",
+                "12 34",
+                "",
+                null,
+                "10/0",
+                "(2+3"
+        };
+
+        for (String expression : expressions) {
+            try {
+                Calculator.evaluate(expression);
+                System.out.println("FAIL: " + expression);
+            } catch (IllegalArgumentException e) {
+                System.out.println("PASS: " + expression
+                        + " -> " + e.getMessage());
+            }
         }
     }
 }
