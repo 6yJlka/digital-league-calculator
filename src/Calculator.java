@@ -97,6 +97,10 @@ public final class Calculator {
 
         private int parseParenthesis(){
             skipWhiteSpace();
+            if(position < expression.length() && expression.charAt(position) == '-'){
+                position++;
+                return -parseParenthesis();
+            }
             if(position < expression.length() && expression.charAt(position) == '('){
                 position++;
                 int result = parseExpression();
