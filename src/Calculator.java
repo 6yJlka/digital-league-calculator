@@ -48,17 +48,17 @@ public final class Calculator {
         }
 
         private int parseTerm() {
-            int result = parseNumber();
+            int result = parseParenthesis();
 
             while(position < expression.length()){
                 char operation = expression.charAt(position);
 
                 if(operation == '*'){
                     position++;
-                    result *= parseNumber();
+                    result *= parseParenthesis();
                 } else if(operation == '/'){
                     position++;
-                    int divisor = parseNumber();
+                    int divisor = parseParenthesis();
 
                     if(divisor == 0){
                         throw new IllegalArgumentException("Division by zero");
@@ -70,6 +70,22 @@ public final class Calculator {
                 }
             }
             return result;
+        }
+
+        private int parseParenthesis(){
+            if(position < expression.length() && expression.charAt(position) == '('){
+                position++;
+                int result = parseExpression();
+
+                if(position == expression.length() || expression.charAt(position) != ')'){
+                    throw new IllegalArgumentException("Expected ')'");
+                }
+
+                position++;
+                return result;
+            }
+
+            return parseNumber();
         }
     }
 }
