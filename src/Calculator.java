@@ -13,6 +13,7 @@ public final class Calculator {
         }
 
         private int parseNumber(){
+            skipWhiteSpace();
             int number = 0;
 
             while(position < expression.length()){
@@ -30,6 +31,7 @@ public final class Calculator {
 
         private int parseExpression(){
             int result = parseTerm();
+            skipWhiteSpace();
 
             while(position < expression.length()){
                 char operation = expression.charAt(position);
@@ -43,12 +45,14 @@ public final class Calculator {
                 } else {
                     break;
                 }
+                skipWhiteSpace();
             }
             return result;
         }
 
         private int parseTerm() {
             int result = parseParenthesis();
+            skipWhiteSpace();
 
             while(position < expression.length()){
                 char operation = expression.charAt(position);
@@ -68,14 +72,17 @@ public final class Calculator {
                 } else {
                     break;
                 }
+                skipWhiteSpace();
             }
             return result;
         }
 
         private int parseParenthesis(){
+            skipWhiteSpace();
             if(position < expression.length() && expression.charAt(position) == '('){
                 position++;
                 int result = parseExpression();
+                skipWhiteSpace();
 
                 if(position == expression.length() || expression.charAt(position) != ')'){
                     throw new IllegalArgumentException("Expected ')'");
@@ -86,6 +93,12 @@ public final class Calculator {
             }
 
             return parseNumber();
+        }
+
+        private void skipWhiteSpace(){
+            while(position < expression.length() && Character.isWhitespace(expression.charAt(position))){
+                position++;
+            }
         }
     }
 }
