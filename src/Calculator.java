@@ -29,17 +29,42 @@ public final class Calculator {
         }
 
         private int parseExpression(){
-            int result = parseNumber();
+            int result = parseTerm();
 
             while(position < expression.length()){
                 char operation = expression.charAt(position);
 
                 if(operation == '+'){
                     position++;
-                    result += parseNumber();
+                    result += parseTerm();
                 } else if(operation == '-'){
                     position++;
-                    result -= parseNumber();
+                    result -= parseTerm();
+                } else {
+                    break;
+                }
+            }
+            return result;
+        }
+
+        private int parseTerm() {
+            int result = parseNumber();
+
+            while(position < expression.length()){
+                char operation = expression.charAt(position);
+
+                if(operation == '*'){
+                    position++;
+                    result *= parseNumber();
+                } else if(operation == '/'){
+                    position++;
+                    int divisor = parseNumber();
+
+                    if(divisor == 0){
+                        throw new IllegalArgumentException("Division by zero");
+                    }
+
+                    result /= divisor;
                 } else {
                     break;
                 }
